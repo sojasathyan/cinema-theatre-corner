@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Search Results — Cinema & Theatre Corner</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo" aria-label="Cinema & Theatre Corner home">
+        <span class="logo-icon">🎬</span>
+        <span class="logo-text">Cinema & Theatre Corner</span>
+      </a>
+
+      <button class="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-right">
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <div class="dropdown">
+            <button class="dropdown-toggle" aria-expanded="false" aria-haspopup="true">About ▾</button>
+            <ul class="dropdown-menu" role="menu">
+              <li><a href="pages/indian-cinema.html" role="menuitem">Indian Cinema</a></li>
+              <li><a href="pages/malayalam-cinema.html" role="menuitem">Malayalam Cinema</a></li>
+              <li><a href="pages/drama-theatre.html" role="menuitem">Drama & Theatre</a></li>
+              <li><a href="pages/famous-directors.html" role="menuitem">Famous Directors</a></li>
+              <li><a href="pages/actors.html" role="menuitem">Actors</a></li>
+              <li><a href="pages/movie-reviews.html" role="menuitem">Movie Reviews</a></li>
+            </ul>
+          </div>
+        </nav>
+        <form class="search-form" role="search">
+          <input type="search" placeholder="Search..." aria-label="Search">
+          <button type="submit" aria-label="Search">🔍</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <h2>Search Results</h2>
+    <p class="intro-text" id="search-query"></p>
+    <div class="search-results" id="search-results"></div>
+  </main>
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      var index = [
+        { title: 'Indian Cinema', desc: 'History, diversity, and global impact of Indian films.', url: 'pages/indian-cinema.html', keywords: 'indian bollywood hindi films' },
+        { title: 'Malayalam Cinema', desc: 'Mollywood — Kerala\'s acclaimed film industry.', url: 'pages/malayalam-cinema.html', keywords: 'malayalam mollywood kerala' },
+        { title: 'Drama & Theatre', desc: 'Stage performances, famous plays, and live theatre.', url: 'pages/drama-theatre.html', keywords: 'drama theatre plays stage' },
+        { title: 'Famous Directors', desc: 'Profiles of visionary filmmakers.', url: 'pages/famous-directors.html', keywords: 'directors filmmakers ray ratnam' },
+        { title: 'Actors', desc: 'Celebrated performers of cinema and stage.', url: 'pages/actors.html', keywords: 'actors stars performers' },
+        { title: 'Movie Reviews', desc: 'Reviews and discussions of notable films.', url: 'pages/movie-reviews.html', keywords: 'reviews ratings critique' },
+      ];
+      var params = new URLSearchParams(window.location.search);
+      var q = (params.get('q') || '').toLowerCase().trim();
+      document.getElementById('search-query').textContent = q
+        ? 'Results for: "' + params.get('q') + '"'
+        : 'Enter a search term using the bar above.';
+      var container = document.getElementById('search-results');
+      if (!q) return;
+      var results = index.filter(function (item) {
+        return item.title.toLowerCase().includes(q) || item.keywords.includes(q) ||
+          item.desc.toLowerCase().includes(q) ||
+          q.split(' ').some(function (w) { return item.keywords.includes(w); });
+      });
+      if (!results.length) {
+        container.innerHTML = '<p class="search-no-results">No matching topics found. Try "cinema", "theatre", "actors", or "reviews".</p>';
+        return;
+      }
+      container.innerHTML = results.map(function (item) {
+        return '<div class="search-result-item"><h3><a href="' + item.url + '">' + item.title + '</a></h3><p>' + item.desc + '</p></div>';
+      }).join('');
+    })();
+  </script>
+</body>
+</html>
